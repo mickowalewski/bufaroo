@@ -187,8 +187,8 @@ function M.toggle_window()
         group = bufaroo_group,
     })
 
-    vim.api.nvim_create_autocmd({ "BufModifiedSet" }, {
-        buffer = window.bufnr,
+    vim.api.nvim_create_autocmd({ "OptionSet" }, {
+        pattern = { "modified" },
         callback = function()
             vim.opt_local.modified = false
         end,
